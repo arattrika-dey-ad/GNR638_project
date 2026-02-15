@@ -1,0 +1,78 @@
+{
+    "seed": 42,
+    "img_size": 32,
+    "input_shape": [
+        3,
+        32,
+        32
+    ],
+    "batch_size": 64,
+    "epochs": 20,
+    "val_ratio": 0.1,
+    "augment": true,
+    "cache_in_memory": true,
+    "data_workers": 8,
+    "lr_decay_every": 8,
+    "lr_decay_factor": 0.5,
+    "optimizer": {
+        "lr": 0.05,
+        "momentum": 0.9,
+        "weight_decay": 5e-4
+    },
+    "model": {
+        "layers": [
+            {
+                "type": "conv2d",
+                "in_ch": 3,
+                "out_ch": 32,
+                "k": 3,
+                "stride": 1,
+                "padding": 1
+            },
+            {
+                "type": "relu"
+            },
+            {
+                "type": "maxpool2d",
+                "k": 2,
+                "stride": 2
+            },
+            {
+                "type": "conv2d",
+                "in_ch": 32,
+                "out_ch": 64,
+                "k": 3,
+                "stride": 1,
+                "padding": 1
+            },
+            {
+                "type": "relu"
+            },
+            {
+                "type": "maxpool2d",
+                "k": 2,
+                "stride": 2
+            },
+            {
+                "type": "flatten"
+            },
+            {
+                "type": "linear",
+                "in_features": "auto",
+                "out_features": 256
+            },
+            {
+                "type": "relu"
+            },
+            {
+                "type": "dropout",
+                "p": 0.3
+            },
+            {
+                "type": "linear",
+                "in_features": 256,
+                "out_features": "auto"
+            }
+        ]
+    }
+}

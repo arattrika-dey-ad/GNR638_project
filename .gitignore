@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+
+# Virtual environment
+.venv/
+venv/
+env/
+
+# IDE / Editor
+.vscode/
+.idea/
+*.code-workspace
+.DS_Store
+
+# Build artifacts (compiled C++ backend)
+mydl/*.dylib
+mydl/*.so
+
+# Training checkpoints & logs
+runs/
+
+# Data (too large for git)
+data_*/
