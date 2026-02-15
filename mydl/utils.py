@@ -113,6 +113,8 @@ def model_complexity_from_config(cfg: dict, input_shape: Tuple[int, int, int] = 
             H, W = 1, 1
         elif t == "relu":
             pass
+        elif t == "dropout":
+            pass  # no params, no compute
         else:
             raise ValueError(f"Unknown layer type {t}")
 
