@@ -1,0 +1,10 @@
+torch>=2.2.0
+torchvision>=0.17.0
+timm>=0.9.12
+thop>=0.1.1
+scikit-learn>=1.4.0
+matplotlib>=3.8.0
+seaborn>=0.13.0
+numpy>=1.26.0
+Pillow>=10.2.0
+umap-learn>=0.5.6
