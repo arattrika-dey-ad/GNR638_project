@@ -5,25 +5,31 @@ echo "============================================"
 echo "GNR638 Final Project - Environment Setup"
 echo "============================================"
 
-# ── 1. Create conda environment ──
-echo "[1/5] Creating conda environment: gnr_project_env (Python 3.11)"
+# ── 1. Clone repository into current directory ──
+echo "[1/6] Cloning project repository..."
+git clone https://github.com/Samarpit-bhatia/gnr638_project.git _repo_tmp
+cp -r _repo_tmp/final_project/. .
+rm -rf _repo_tmp
+
+# ── 2. Create conda environment ──
+echo "[2/6] Creating conda environment: gnr_project_env (Python 3.11)"
 conda create -n gnr_project_env python=3.11 -y
 
-# ── 2. Activate environment ──
-echo "[2/5] Activating environment"
+# ── 3. Activate environment ──
+echo "[3/6] Activating environment"
 eval "$(conda shell.bash hook)"
 conda activate gnr_project_env
 
-# ── 3. Install PyTorch with CUDA 12.6 ──
-echo "[3/5] Installing PyTorch (CUDA 12.6)"
+# ── 4. Install PyTorch with CUDA 12.6 ──
+echo "[4/6] Installing PyTorch (CUDA 12.6)"
 pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu126
 
-# ── 4. Install project dependencies ──
-echo "[4/5] Installing project dependencies"
+# ── 5. Install project dependencies ──
+echo "[5/6] Installing project dependencies"
 pip install -r requirements.txt
 
-# ── 5. Pre-download all model weights (NO internet during inference) ──
-echo "[5/5] Downloading model weights (this may take a while)..."
+# ── 6. Pre-download all model weights (NO internet during inference) ──
+echo "[6/6] Downloading model weights (this may take a while)..."
 
 python -c "
 import easyocr
@@ -65,7 +71,3 @@ echo ""
 echo "============================================"
 echo "Setup complete!"
 echo "============================================"
-echo ""
-echo "To run inference:"
-echo "  conda activate gnr_project_env"
-echo "  python inference.py --test_dir <path> --submission_file submission.csv"
